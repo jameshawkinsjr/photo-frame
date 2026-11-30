@@ -59,7 +59,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 	<key>CFBundleDisplayName</key>
 	<string>Photo Frame</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.jameshawkins.photoframe</string>
+	<string>io.devonshirelabs.photo-frame</string>
 	<key>CFBundleExecutable</key>
 	<string>PhotoFrame</string>
 	<key>CFBundlePackageType</key>
