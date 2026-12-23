@@ -185,6 +185,12 @@ Same app, no bundle — handy for a quick try before installing.
 - Run the logic tests: `swift/scripts/test.sh`. Nothing in the tests draws a window or touches the Photos library.
 - Try it without touching your photos: `swift scripts/make-samples.swift ~/Desktop/PhotoFrameSamples 60`, then choose that folder in Settings.
 - The app is sandboxed. It can only read the folder you choose (kept as a security-scoped bookmark). It cannot put the Mac to sleep, change the screen saver, or set a wake schedule. Its display hold keeps the display on during the show hours. Outside them the window goes black and the display sleeps on the Energy timer in System Settings, so set that timer yourself.
+- To have the Mac itself sleep at night and wake for the show, as the Python app does, book it once in Terminal: the wake two minutes before your start time, the sleep a few minutes after your end time. `pmset -g sched` shows what is booked and `sudo pmset repeat cancel` clears it. macOS keeps one such pair, so this replaces any you had.
+
+  ```sh
+  sudo pmset repeat wakeorpoweron MTWRFSU 06:58:00 sleep MTWRFSU 22:05:00
+  ```
+- If the screen saver ever covers the photos, turn it off yourself: System Settings, Lock Screen, "Start Screen Saver when inactive", Never (on macOS 12, System Preferences, Desktop & Screen Saver).
 - Minimum macOS is 12.0 (`Package.swift` and `Info.plist`). The 2009 iMac on macOS 10.13 stays on the Python app above: this Xcode cannot build for 10.13, because SwiftPM compiles for macOS 12.0 whatever the manifest says.
 
 ## License
