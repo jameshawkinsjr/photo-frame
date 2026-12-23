@@ -322,6 +322,9 @@ final class AppController: NSObject, NSApplicationDelegate, SlideshowInput {
         } else if on, picker.count > 0, shown == nil, !scanning {
             advance(1)
         }
+        if showing, Rescan.isDue(last: lastScan, now: Date(), rescanHours: settings.rescanHours) {
+            startScan(force: true)
+        }
     }
 
     private func startShow() {

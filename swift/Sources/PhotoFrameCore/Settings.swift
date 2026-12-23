@@ -139,6 +139,14 @@ public enum SettingsStore {
 }
 
 /// Is the frame meant to be showing photos at this time of day?
+/// When the folder is scanned again while the show runs. A clock set back does not trigger it early.
+public enum Rescan {
+    public static func isDue(last: Date?, now: Date, rescanHours: Double) -> Bool {
+        guard rescanHours > 0, let last = last else { return false }
+        return now.timeIntervalSince(last) >= rescanHours * 3600
+    }
+}
+
 public enum Schedule {
     public static func isOn(_ settings: Settings, minuteOfDay now: Int) -> Bool {
         guard settings.scheduleEnabled else { return true }

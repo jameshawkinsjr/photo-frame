@@ -6,6 +6,7 @@ import XCTest
 enum Fixtures {
     static func makeFolder(_ name: String = UUID().uuidString) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("photoframe-tests-\(name)", isDirectory: true)
+        try? FileManager.default.removeItem(at: url)          // start empty: a previous run may have left files
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

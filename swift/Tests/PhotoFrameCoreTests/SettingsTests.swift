@@ -36,7 +36,7 @@ final class SettingsTests: XCTestCase {
 
     func testJSONUsesThePythonKeysAndRoundTrips() throws {
         var s = Settings()
-        s.folder = "/Users/example/Pictures"
+        s.folder = "/tmp/example-photos"
         s.order = .shuffle
         s.dateStyle = .monthYear
         s.scheduleEnabled = true

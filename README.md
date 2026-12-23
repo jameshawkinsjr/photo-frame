@@ -185,7 +185,7 @@ Same app, no bundle — handy for a quick try before installing.
 - Run the logic tests: `swift/scripts/test.sh`. Nothing in the tests draws a window or touches the Photos library.
 - Try it without touching your photos: `swift scripts/make-samples.swift ~/Desktop/PhotoFrameSamples 60`, then choose that folder in Settings.
 - The app is sandboxed. It can only read the folder you choose (kept as a security-scoped bookmark). It cannot put the Mac to sleep, change the screen saver, or set a wake schedule. Its display hold keeps the display on during the show hours. Outside them the window goes black and the display sleeps on the Energy timer in System Settings, so set that timer yourself.
-- Minimum macOS is 12.0 (`Package.swift` and `Info.plist`). The 2009 iMac on macOS 10.13 cannot run this build: the current Xcode's SwiftPM compiles for macOS 12.0 whatever the manifest says.
+- Minimum macOS is 12.0 (`Package.swift` and `Info.plist`). The 2009 iMac on macOS 10.13 stays on the Python app above: this Xcode cannot build for 10.13, because SwiftPM compiles for macOS 12.0 whatever the manifest says.
 
 ## License
 
