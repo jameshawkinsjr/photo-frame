@@ -31,8 +31,12 @@ swift/scripts/test.sh           # the logic tests (no windows, no Photos library
 swift/scripts/build-app.sh      # writes swift/build/Photo Frame.app, signed ad hoc
 ```
 
-`build-app.sh` signs the app with the sandbox entitlements and the hardened runtime. The App
-Store build needs the distribution identity, which the script does not set up.
+`build-app.sh` signs the app with the sandbox entitlements and the hardened runtime, ad hoc.
+
+The Mac App Store build is `swift/scripts/store.sh`, run from `swift/`. It needs the Apple
+Distribution and installer certificates and a provisioning profile, none of which are in the
+repository, and it refuses to run without them. The steps, the store text and the upload are in
+[docs/mac-app-store.md](docs/mac-app-store.md).
 
 To try it without touching your photos, make a folder of sample pictures and choose it in
 Settings:
