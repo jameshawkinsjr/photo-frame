@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Draft for the planned Swift Photo Frame (LABS-7). See docs/app-store-sandbox-audit.md. -->
+<!-- The whole sandbox: nothing else is asked for. The Mac App Store build signs with this file. -->
 <plist version="1.0">
 <dict>
 	<key>com.apple.security.app-sandbox</key>
