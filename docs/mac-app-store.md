@@ -28,7 +28,7 @@ every photo in it and every sub-folder, at full screen, in random order.
 - Works with large libraries. Photos start to appear while the folder is still being read, and
   the folder list is kept, so later starts are immediate.
 - Rescans the folder every 12 hours, and on Rescan Now.
-- Turns itself on and off at the times you set, and keeps the screen awake while it runs.
+- Can run only between the times you set, and keeps the screen on while it runs.
 - Keys for pausing, moving by hand and showing the date. Press H to see them all.
 
 Photo Frame does not collect, send or share anything. Your photos stay where they are, and the
@@ -42,14 +42,11 @@ app reads only the folder you choose.
 - `swift/Resources/PrivacyInfo.xcprivacy` declares the two required-reason APIs the app uses:
   file timestamps (for the photo date) and user defaults (for the saved folder). It declares no
   collected data and no tracking.
-- `swift/scripts/store.sh` is copied from the shared kit (`devonshire-labs/kit/store/store.sh`).
-  It refuses to run without the signing identities and the profile, and it runs only from a
-  committed tree.
-
-**Known gap:** the kit's `store.sh` copies only Info.plist, the icon and the profile into the
-bundle. It does not copy `PrivacyInfo.xcprivacy`. Add that copy to the kit before the first
-upload, or App Store processing will reject the build. This is a change to the shared kit, not
-to this repository.
+- `swift/scripts/store.sh` is copied from the shared kit (`devonshire-labs/kit/store/store.sh`),
+  with one addition: `PRIVACY_MANIFEST` in `store.conf` copies the privacy manifest into the
+  bundle. Without it, App Store processing rejects the build. The kit needs the same copy (LABS-2)
+  so the two stay in step. It refuses to run without the signing identities and the profile, and
+  it runs only from a committed tree. `scripts/test.sh` checks the refusal.
 
 ## James's steps, in order
 
@@ -72,7 +69,8 @@ to this repository.
    Check that `codesign -d --entitlements :- "build/Photo Frame.app"` lists the sandbox keys.
 7. Upload with `ASC_KEY_ID=<key id> ASC_ISSUER_ID=<issuer id> scripts/store.sh --upload`. This
    also tags the commit `v<version>-<build>`. Tags are not pushed.
-8. In App Store Connect, upload the 1024 by 1024 app icon (export the 512 by 512 at 2x image from
-   `swift/Resources/PhotoFrame.icns` as a PNG), at least one screenshot at a size App Store Connect
-   accepts, and the age rating questionnaire (no content to rate).
+8. In App Store Connect, upload the 1024 by 1024 app icon. `iconutil -c iconset` splits
+   `swift/Resources/PhotoFrame.icns` into its sizes; the 1024 one is `icon_512x512@2x.png`. Upload
+   at least one screenshot at a size App Store Connect accepts, and the age rating questionnaire
+   (no content to rate).
 9. Choose the build, then submit for review.

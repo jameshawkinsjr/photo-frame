@@ -7,7 +7,8 @@
 #
 # Run from the app's repository root, which holds store.conf (see store.conf.example in this folder):
 #   APP_NAME, BUNDLE_ID, EXECUTABLE (the SwiftPM product), INFO_PLIST, ENTITLEMENTS, PROFILE.
-#   ICON (optional) is copied into Contents/Resources; PLIST_DELETE (optional) lists Info.plist keys to drop.
+#   ICON (optional) is copied into Contents/Resources; PLIST_DELETE (optional) lists Info.plist keys to drop;
+#   PRIVACY_MANIFEST (optional) is copied in as PrivacyInfo.xcprivacy, which the store requires for required-reason APIs.
 # The version is the VERSION file, the build number the git commit count, and the tag v<version>-<build>
 # (the format Photo Syncer and Doorstop already use). The tree must be clean: a build is made from commits.
 #
@@ -42,7 +43,7 @@ for name in APP_NAME BUNDLE_ID EXECUTABLE INFO_PLIST ENTITLEMENTS PROFILE; do
 done
 [ -f VERSION ] || fail "no VERSION file"
 [ -z "$(git status --porcelain)" ] || fail "commit or stash your changes first: a build is made from the committed code"
-for file in "$INFO_PLIST" "$ENTITLEMENTS" "$PROFILE" ${ICON:+"$ICON"}; do
+for file in "$INFO_PLIST" "$ENTITLEMENTS" "$PROFILE" ${ICON:+"$ICON"} ${PRIVACY_MANIFEST:+"$PRIVACY_MANIFEST"}; do
     [ -f "$file" ] || fail "missing $file"
 done
 [ -n "${APP_SIGN_IDENTITY:-}" ] || fail "APP_SIGN_IDENTITY is not set (the Apple Distribution certificate's name)"
@@ -88,6 +89,9 @@ for key in ${PLIST_DELETE:-}; do
 done
 if [ -n "${ICON:-}" ]; then
     cp "$ICON" "$APP/Contents/Resources/$(basename "$ICON")"
+fi
+if [ -n "${PRIVACY_MANIFEST:-}" ]; then
+    cp "$PRIVACY_MANIFEST" "$APP/Contents/Resources/PrivacyInfo.xcprivacy"
 fi
 # The Mac App Store needs this profile inside the bundle to accept the app.
 cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
