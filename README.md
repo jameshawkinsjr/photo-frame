@@ -190,8 +190,8 @@ Same app, no bundle — handy for a quick try before installing.
   ```sh
   sudo pmset repeat wakeorpoweron MTWRFSU 06:58:00 sleep MTWRFSU 22:05:00
   ```
-- If the screen saver ever covers the photos, turn it off yourself: System Settings, Lock Screen, "Start Screen Saver when inactive", Never (on macOS 12, System Preferences, Desktop & Screen Saver).
-- Minimum macOS is 12.0 (`Package.swift` and `Info.plist`). The 2009 iMac on macOS 10.13 stays on the Python app above: this Xcode cannot build for 10.13, because SwiftPM compiles for macOS 12.0 whatever the manifest says.
+- If the screen saver ever covers the photos, turn it off yourself: System Settings, Lock Screen, "Start Screen Saver when inactive", Never.
+- Minimum macOS is 14.0 (`Package.swift` and `Info.plist`), like the other Mac apps.
 
 ## License
 

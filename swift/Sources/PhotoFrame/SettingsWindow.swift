@@ -67,8 +67,6 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private func buildControls() {
         orderPopup.addItems(withTitles: Self.orderTitles.map { $0.0 })
         stylePopup.addItems(withTitles: Self.styleTitles.map { $0.0 })
-        let loginAvailable = LoginItem.isAvailable
-        loginCheck.isHidden = !loginAvailable
 
         let chooseButton = NSButton(title: "Choose Folder…", target: self, action: #selector(chooseFolder))
         let rescanButton = NSButton(title: "Rescan Now", target: self, action: #selector(rescan))

@@ -2,10 +2,10 @@
 import PackageDescription
 
 // Photo Frame for the Mac App Store. AppKit and Core Animation only: no SwiftUI, no async/await.
-// Deployment target is 12.0: Xcode 27's SwiftPM compiles for macOS 12.0 even when the manifest says 10.13.
+// Deployment target is macOS 14, the same as the other Mac apps.
 let package = Package(
     name: "PhotoFrame",
-    platforms: [.macOS(.v12)],
+    platforms: [.macOS(.v14)],
     targets: [
         // Settings, the picker, the folder scan and the date rules: no windows, so it's tested.
         .target(name: "PhotoFrameCore", linkerSettings: [.linkedFramework("ImageIO")]),
