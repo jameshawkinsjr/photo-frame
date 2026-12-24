@@ -2,7 +2,6 @@
 import PackageDescription
 
 // Photo Frame for the Mac App Store. AppKit and Core Animation only: no SwiftUI, no async/await.
-// Deployment target is macOS 14, the same as the other Mac apps.
 let package = Package(
     name: "PhotoFrame",
     platforms: [.macOS(.v14)],

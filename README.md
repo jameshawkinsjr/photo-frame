@@ -5,7 +5,7 @@ folder you choose, including every sub-folder, and turns itself on and off at se
 
 It is a native AppKit app in `swift/`, built for the Mac App Store.
 
-> The Python version (macOS 10.13 and older Macs) is retired. It is in the
+> The Python version, for older Macs (macOS 10.13), is retired. It is in the
 > [v1.0 release](https://github.com/jameshawkinsjr/photo-frame/releases/tag/v1.0), and the last
 > commit that has it is [c013f71](https://github.com/jameshawkinsjr/photo-frame/commit/c013f71725575cb1b06f27d006f2070bc2e5f72e).
 
@@ -19,11 +19,12 @@ It is a native AppKit app in `swift/`, built for the Mac App Store.
   it has any, and from the file's date where it doesn't.
 - Keeps the folder list cached and rescans it every 12 hours while the show runs, and on
   **Rescan Now**.
-- Turns itself **on and off at set times**, and can put the Mac to sleep in between.
+- Turns itself **on and off at set times**.
 
 ## Build and test
 
-Run these from the repository root:
+Run these from the repository root. Pull requests run the tests on GitHub's macOS runner
+(`.github/workflows/ci.yml`).
 
 ```sh
 swift/scripts/test.sh           # the logic tests (no windows, no Photos library)
@@ -116,7 +117,7 @@ cannot put the Mac to sleep, change the screen saver, or set a wake schedule. Th
 
 ## Minimum macOS
 
-macOS 14.0 (`swift/Package.swift` and `swift/Resources/Info.plist`), like the other Mac apps.
+macOS 14.0 (`swift/Package.swift` and `swift/Resources/Info.plist`).
 
 ## License
 
